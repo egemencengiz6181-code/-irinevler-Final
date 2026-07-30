@@ -181,7 +181,7 @@ export default function Navbar() {
               transition={{ duration: 0.18 }}
               onMouseEnter={() => openMenu(servicesLabel)}
               onMouseLeave={() => closeMenu()}
-              className="absolute top-full mt-3 w-[820px] p-6 bg-background/95 border border-black/10 dark:border-white/10  rounded-[32px] shadow-2xl z-50"
+              className="absolute top-full mt-3 w-[820px] p-6 bg-white dark:bg-gray-900 border border-black/10 dark:border-white/10 rounded-[32px] shadow-2xl z-50"
             >
               <div className="grid grid-cols-2 gap-4">
                 {services.map((service) => (

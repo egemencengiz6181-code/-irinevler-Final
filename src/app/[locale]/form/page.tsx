@@ -117,23 +117,6 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-background to-muted px-6 py-20">
-      {/* Logo */}
-      <motion.div
-        custom={0}
-        variants={fadeUp}
-        initial="hidden"
-        animate="visible"
-        className="absolute top-8 left-1/2 -translate-x-1/2"
-      >
-        <Image
-          src="/logos/final-logo.png"
-          alt="Şirinevler Final Dershanesi"
-          width={160}
-          height={80}
-          className="object-contain"
-        />
-      </motion.div>
-
       <div className="relative z-10 w-full max-w-2xl">
         <motion.div
           custom={1}
