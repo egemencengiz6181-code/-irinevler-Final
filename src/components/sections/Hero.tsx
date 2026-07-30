@@ -1,106 +1,16 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
-import {motion, useMotionValue, useSpring, useTransform} from 'framer-motion';
-import {useEffect} from 'react';
-
-function AnimatedBackground() {
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
-
-  const springX = useSpring(mouseX, {stiffness: 40, damping: 30});
-  const springY = useSpring(mouseY, {stiffness: 40, damping: 30});
-
-  const auraX = useTransform(springX, [0, 1], ['-55%', '-25%']);
-  const auraY = useTransform(springY, [0, 1], ['-55%', '-25%']);
-
-  useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX / window.innerWidth);
-      mouseY.set(e.clientY / window.innerHeight);
-    };
-    window.addEventListener('mousemove', handleMove);
-    return () => window.removeEventListener('mousemove', handleMove);
-  }, [mouseX, mouseY]);
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Base dark */}
-      <div className="absolute inset-0 bg-background" />
-
-      {/* Primary aura — follows cursor */}
-      <motion.div
-        className="absolute w-[900px] h-[900px] rounded-full blur-[140px] opacity-20"
-        style={{
-          background: 'radial-gradient(circle, #6d28d9 0%, #4c1d95 50%, transparent 80%)',
-          x: auraX,
-          y: auraY,
-          left: '50%',
-          top: '50%',
-        }}
-      />
-
-      {/* Accent halo — slow idle float */}
-      <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full blur-[120px]"
-        style={{
-          background: 'radial-gradient(circle, #a855f7 0%, transparent 70%)',
-          opacity: 0.15,
-          left: '20%',
-          top: '30%',
-        }}
-        animate={{
-          x: [0, 30, -20, 0],
-          y: [0, -25, 15, 0],
-          scale: [1, 1.08, 0.96, 1],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-
-      {/* Deep cold violet — bottom right */}
-      <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full blur-[100px] opacity-10"
-        style={{
-          background: 'radial-gradient(circle, #312e81 0%, transparent 70%)',
-          right: '10%',
-          bottom: '15%',
-        }}
-        animate={{
-          x: [0, -20, 10, 0],
-          y: [0, 20, -10, 0],
-        }}
-        transition={{
-          duration: 22,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-      />
-
-      {/* Subtle noise grain overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundSize: '200px',
-        }}
-      />
-    </div>
-  );
-}
+import {motion} from 'framer-motion';
 
 const wordVariants = {
-  hidden: {opacity: 0, y: 28, filter: 'blur(6px)'},
+  hidden: {opacity: 0, y: 20},
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
       delay: 0.3 + i * 0.08,
-      duration: 0.65,
+      duration: 0.6,
       ease: [0.22, 1, 0.36, 1],
     },
   }),
@@ -129,8 +39,9 @@ export default function Hero({locale}: HeroProps) {
   const words = headline.split(' ');
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <AnimatedBackground />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-muted">
+      {/* Simple gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950" />
 
       {/* Fine horizontal rule at top */}
       <motion.div
