@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
+import KvkkConsent from '@/components/shared/KvkkConsent';
+import { SITE } from '@/config/site';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -13,22 +15,27 @@ export default function LetsWorkSection() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [kvkk, setKvkk] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const set = (k: keyof typeof form, v: string) => setForm(p => ({ ...p, [k]: v }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!form.name || !form.phone || !kvkk) return;
     setLoading(true);
+    setError(null);
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', ...form }),
+        body: JSON.stringify({ type: 'contact', ...form, kvkk }),
       });
+      if (!res.ok) throw new Error('send failed');
       setSent(true);
     } catch (err) {
       console.error(err);
+      setError(`Mesajınız gönderilemedi. Lütfen tekrar deneyin veya bizi arayın: ${SITE.phone}`);
     } finally {
       setLoading(false);
     }
@@ -98,6 +105,8 @@ export default function LetsWorkSection() {
             className="flex flex-col sm:flex-row gap-6 items-center mb-10"
           >
             <button
+              type="button"
+              aria-expanded={showForm}
               onClick={() => setShowForm(!showForm)}
               className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full bg-[#E21F26] text-white font-medium transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(226,31,38,0.3)] hover:shadow-[0_0_30px_rgba(226,31,38,0.5)]"
             >
@@ -107,13 +116,13 @@ export default function LetsWorkSection() {
             </button>
 
             <a
-              href="mailto:sirinevlerfinalozelogretim@abdkurumlari.com"
-              className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0"
+              href={`mailto:${SITE.email}`}
+              className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0 max-w-full"
             >
               <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
-              <span className="font-light text-sm sm:text-base truncate">sirinevlerfinalozelogretim@abdkurumlari.com</span>
+              <span className="font-light text-sm sm:text-base break-all text-left">{SITE.email}</span>
             </a>
           </motion.div>
 
@@ -127,7 +136,7 @@ export default function LetsWorkSection() {
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full max-w-xl overflow-hidden"
               >
-                <div className="bg-white dark:bg-[#0a0514] border border-[#E21F26]/20 rounded-3xl p-8 shadow-[0_0_60px_rgba(226,31,38,0.15)] text-left">
+                <div className="bg-white dark:bg-[#0a0514] border border-[#E21F26]/20 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(226,31,38,0.15)] text-left">
                   {sent ? (
                     <div className="flex flex-col items-center py-8 gap-4 text-center">
                       <div className="w-16 h-16 rounded-full bg-[#E21F26]/20 border border-[#E21F26]/30 flex items-center justify-center">
@@ -139,14 +148,16 @@ export default function LetsWorkSection() {
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input required className={inputCls} placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
-                        <input required type="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
+                        <input required aria-label={ct('form.name')} autoComplete="name" className={inputCls} placeholder={`${ct('form.name_placeholder')} *`} value={form.name} onChange={e => set('name', e.target.value)} />
+                        <input required type="tel" aria-label={ct('form.phone')} autoComplete="tel" inputMode="tel" pattern="[0-9 +()-]{10,}" className={inputCls} placeholder={`${ct('form.phone_placeholder')} *`} value={form.phone} onChange={e => set('phone', e.target.value)} />
                       </div>
-                      <input type="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
-                      <textarea rows={4} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <input type="email" aria-label={ct('form.email')} autoComplete="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
+                      <textarea rows={4} aria-label={ct('form.message')} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <KvkkConsent checked={kvkk} onChange={setKvkk} />
+                      {error && <p role="alert" className="text-xs text-[#E21F26]">{error}</p>}
                       <button
                         type="submit"
-                        disabled={loading}
+                        disabled={loading || !kvkk}
                         className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E21F26] hover:bg-[#BE1821] disabled:opacity-40 text-white font-semibold text-sm transition-all hover:scale-[1.02] active:scale-95"
                       >
                         {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

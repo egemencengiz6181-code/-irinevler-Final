@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
-import Image from 'next/image';
+import KvkkConsent from '@/components/shared/KvkkConsent';
+import { SITE } from '@/config/site';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -46,39 +47,38 @@ export default function FormPage() {
   });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [kvkk, setKvkk] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    const message = `
-Öğrenci: ${formData.studentName}
-Veli: ${formData.parentName}
-Telefon: ${formData.phone}
-E-posta: ${formData.email || '-'}
-Sınıf: ${formData.sinif}
-Okul: ${formData.school}
-İlçe: ${formData.ilce}
-İlgilendiği Program: ${formData.program}
-${formData.note ? `Not: ${formData.note}` : ''}
-    `.trim();
-
+    setError(null);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: `${formData.studentName} (Veli: ${formData.parentName})`,
-          email: formData.email || 'form@landing.com',
-          subject: `Reklam Formu - ${formData.sinif} - ${formData.program}`,
-          message,
+          type: 'application',
+          name: formData.studentName,
+          parentName: formData.parentName,
+          phone: formData.phone,
+          email: formData.email,
+          sinif: formData.sinif,
+          school: formData.school,
+          ilce: formData.ilce,
+          program: formData.program,
+          message: formData.note,
+          kvkk,
         }),
       });
 
       if (!res.ok) throw new Error('Failed');
       setSuccess(true);
-    } catch (error) {
-      alert('Bir hata oluştu, lütfen tekrar deneyin.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setError(`Başvurunuz gönderilemedi. Lütfen tekrar deneyin veya bizi arayın: ${SITE.phone}`);
     } finally {
       setLoading(false);
     }
@@ -95,11 +95,12 @@ ${formData.note ? `Not: ${formData.note}` : ''}
     formData.sinif &&
     formData.school &&
     formData.ilce &&
-    formData.program;
+    formData.program &&
+    kvkk;
 
   if (success) {
     return (
-      <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-background to-muted px-6">
+      <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-background to-muted px-6 pt-32 pb-24">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -116,7 +117,7 @@ ${formData.note ? `Not: ${formData.note}` : ''}
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-background to-muted px-6 py-20">
+    <section className="relative min-h-screen flex justify-center bg-gradient-to-b from-background via-background to-muted px-4 sm:px-6 pt-32 md:pt-40 pb-24">
       <div className="relative z-10 w-full max-w-2xl">
         <motion.div
           custom={1}
@@ -145,14 +146,15 @@ ${formData.note ? `Not: ${formData.note}` : ''}
           initial="hidden"
           animate="visible"
           onSubmit={handleSubmit}
-          className="space-y-6 p-8 sm:p-10 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 shadow-[0_0_20px_rgba(226,31,38,0.1)]"
+          className="space-y-6 p-5 sm:p-10 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 shadow-[0_0_20px_rgba(226,31,38,0.1)]"
         >
           {/* Öğrenci Adı Soyadı */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-studentName" className="text-sm font-semibold text-foreground">
               Öğrenci Adı Soyadı <span className="text-[#E21F26]">*</span>
             </label>
             <input
+              id="f-studentName"
               type="text"
               required
               value={formData.studentName}
@@ -164,10 +166,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* Veli Adı Soyadı */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-parentName" className="text-sm font-semibold text-foreground">
               Veli Adı Soyadı <span className="text-[#E21F26]">*</span>
             </label>
             <input
+              id="f-parentName"
               type="text"
               required
               value={formData.parentName}
@@ -179,10 +182,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* Telefon */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-phone" className="text-sm font-semibold text-foreground">
               Telefon Numarası <span className="text-[#E21F26]">*</span>
             </label>
             <input
+              id="f-phone"
               type="tel"
               required
               value={formData.phone}
@@ -194,10 +198,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* E-posta */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-email" className="text-sm font-semibold text-foreground">
               E-posta <span className="text-muted-foreground text-xs">(opsiyonel)</span>
             </label>
             <input
+              id="f-email"
               type="email"
               value={formData.email}
               onChange={(e) => handleChange('email', e.target.value)}
@@ -208,10 +213,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* Sınıf */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-sinif" className="text-sm font-semibold text-foreground">
               Önümüzdeki Yıl Sınıfı <span className="text-[#E21F26]">*</span>
             </label>
             <select
+              id="f-sinif"
               required
               value={formData.sinif}
               onChange={(e) => handleChange('sinif', e.target.value)}
@@ -228,10 +234,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* Okul */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-school" className="text-sm font-semibold text-foreground">
               Mevcut Okulu <span className="text-[#E21F26]">*</span>
             </label>
             <input
+              id="f-school"
               type="text"
               required
               value={formData.school}
@@ -243,10 +250,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* İlçe */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-ilce" className="text-sm font-semibold text-foreground">
               Bulunduğunuz İlçe <span className="text-[#E21F26]">*</span>
             </label>
             <input
+              id="f-ilce"
               type="text"
               required
               value={formData.ilce}
@@ -258,10 +266,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* Program */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-program" className="text-sm font-semibold text-foreground">
               İlgilendiğiniz Program <span className="text-[#E21F26]">*</span>
             </label>
             <select
+              id="f-program"
               required
               value={formData.program}
               onChange={(e) => handleChange('program', e.target.value)}
@@ -278,10 +287,11 @@ ${formData.note ? `Not: ${formData.note}` : ''}
 
           {/* Ek Not */}
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-foreground">
+            <label htmlFor="f-note" className="text-sm font-semibold text-foreground">
               Ek Not <span className="text-muted-foreground text-xs">(opsiyonel)</span>
             </label>
             <textarea
+              id="f-note"
               value={formData.note}
               onChange={(e) => handleChange('note', e.target.value)}
               rows={4}
@@ -289,6 +299,9 @@ ${formData.note ? `Not: ${formData.note}` : ''}
               placeholder="Varsa eklemek istediğiniz notlar..."
             />
           </div>
+
+          <KvkkConsent checked={kvkk} onChange={setKvkk} />
+          {error && <p role="alert" className="text-sm text-[#E21F26]">{error}</p>}
 
           {/* Submit Button */}
           <button

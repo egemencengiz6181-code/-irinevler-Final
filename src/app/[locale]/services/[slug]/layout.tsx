@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { buildMetadata, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import { SITE } from '@/config/site';
 
-// Valid service slugs that match messages keys
 const validSlugs = [
   '9-sinif',
   '10-sinif',
@@ -27,43 +28,74 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const origin = 'https://www.sirinevlerfinal.com';
-  const path = `${origin}/${locale}/services/${slug}`;
+  const path = `/${locale}/services/${slug}`;
 
   if (!isValidSlug(slug)) {
-    return {
-      alternates: { canonical: path },
-    };
+    return { alternates: { canonical: absoluteUrl(path) } };
   }
 
   const t = await getTranslations({ locale, namespace: `Services.items.${slug}` });
-
-  const title = t('meta_title');
-  const description = t('meta_description');
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: path,
-      languages: {
-        tr: `${origin}/tr/services/${slug}`,
-        en: `${origin}/en/services/${slug}`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: path,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title,
-      description,
-    },
-  };
+  return buildMetadata({
+    title: t('meta_title'),
+    description: t('meta_description'),
+    path,
+  });
 }
 
-export default function ServiceSlugLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default async function ServiceSlugLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  if (!isValidSlug(slug)) return <>{children}</>;
+
+  const t = await getTranslations({ locale, namespace: `Services.items.${slug}` });
+  const title = t('title');
+  const path = `/${locale}/services/${slug}`;
+
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: 'Ana Sayfa', path: `/${locale}` },
+      { name: 'Programlar', path: `/${locale}/services` },
+      { name: title, path },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: `${title} — ${SITE.name}`,
+      description: t('meta_description'),
+      url: absoluteUrl(path),
+      inLanguage: 'tr',
+      provider: {
+        '@type': 'EducationalOrganization',
+        name: SITE.legalName,
+        sameAs: SITE.origin,
+      },
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'onsite',
+        location: {
+          '@type': 'Place',
+          name: SITE.name,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: SITE.address.street,
+            addressLocality: SITE.address.district,
+            addressRegion: SITE.address.city,
+            addressCountry: SITE.address.country,
+          },
+        },
+      },
+    },
+  ];
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {children}
+    </>
+  );
 }

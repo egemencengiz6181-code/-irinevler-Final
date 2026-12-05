@@ -1,33 +1,38 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { SITE } from '@/config/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.sirinevlerfinal.com'),
+  metadataBase: new URL(SITE.origin),
   title: {
-    default: 'Şirinevler Final Dershanesi',
-    template: '%s | Şirinevler Final Dershanesi',
+    default: `${SITE.name} | Şirinevler YKS Kursu – Bahçelievler`,
+    template: `%s | ${SITE.name}`,
   },
-  description: "Bahçelievler — Şirinevler Final Dershanesi. YKS'de hedef üniversiteye giden yol.",
-  authors: [{ name: 'Şirinevler Final Dershanesi', url: 'https://www.sirinevlerfinal.com' }],
-  creator: 'Şirinevler Final Dershanesi',
-  publisher: 'Şirinevler Final Dershanesi',
+  applicationName: SITE.name,
+  authors: [{ name: SITE.legalName, url: SITE.origin }],
+  creator: SITE.legalName,
+  publisher: SITE.legalName,
+  formatDetection: { telephone: true, email: true, address: true },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   icons: {
-    icon: '/logos/final%20logo%20png.png',
+    icon: SITE.logo,
+    apple: SITE.logo,
   },
   openGraph: {
     type: 'website',
-    siteName: 'Şirinevler Final Dershanesi',
+    siteName: SITE.name,
     locale: 'tr_TR',
   },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@sirinevlerfinal',
-    creator: '@sirinevlerfinal',
-  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#05010d',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -3,7 +3,8 @@
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram, Building2 } from "lucide-react";
+import { SITE } from "@/config/site";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
@@ -110,11 +111,21 @@ export default function HoverFooter() {
   const navLinks = [
     { name: nt("about"), href: "/about" },
     { name: nt("services"), href: "/services" },
+    { name: nt("guidance"), href: "/rehberlik" },
     { name: nt("references"), href: "/references" },
+    { name: nt("blog"), href: "/blog" },
     { name: nt("contact"), href: "/contact" },
   ];
 
-  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = [];
+  const legalLinks = [
+    { name: ft("kvkk"), href: "/kvkk" },
+    { name: ft("privacy"), href: "/gizlilik-politikasi" },
+    { name: ft("cookies"), href: "/cerez-politikasi" },
+  ];
+
+  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = [
+    { icon: <Instagram className="w-4 h-4" />, href: SITE.instagram, label: "Instagram — @sirinevler.final" },
+  ];
 
   return (
     <footer className="relative overflow-hidden border-t border-black/5 dark:border-white/5 bg-transparent">
@@ -123,9 +134,9 @@ export default function HoverFooter() {
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-[#E21F26]/10  rounded-full" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-8">
+      <div className="relative max-w-7xl mx-auto px-6 pt-16 md:pt-20 pb-28 xl:pb-8">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-14 border-b border-black/5 dark:border-white/5">
           {/* Brand */}
           <div className="space-y-6">
             <Link href="/" className="inline-block pointer-events-auto">
@@ -133,7 +144,7 @@ export default function HoverFooter() {
                 src="/logos/final%20logo%20png.png"
                 alt="Şirinevler Final Dershanesi"
                 width={180}
-                height={60}
+                height={83}
                 className="h-16 w-auto object-contain"
               />
             </Link>
@@ -164,9 +175,8 @@ export default function HoverFooter() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1.5 group pointer-events-auto"
+                    className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto"
                   >
-                    <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#E21F26] transition-opacity" />
                     {l.name}
                   </Link>
                 </li>
@@ -174,25 +184,58 @@ export default function HoverFooter() {
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Legal */}
           <div className="space-y-6">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('legal')}</p>
+            <ul className="space-y-3">
+              {legalLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto"
+                  >
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="text-xs leading-relaxed text-slate-500 dark:text-white/35 space-y-1">
+              <p>
+                <span className="font-semibold text-slate-600 dark:text-white/50">{ft('legal_name_label')}:</span> {SITE.legalName}
+              </p>
+              <a
+                href={SITE.parentOrganization.institutionPage}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1.5 hover:text-[#E21F26] transition-colors pointer-events-auto"
+              >
+                <Building2 className="w-3.5 h-3.5 text-[#E21F26]" aria-hidden="true" />
+                {SITE.parentOrganization.name} — {ft('parent_label')}
+              </a>
+            </div>
+          </div>
+
+          {/* Contact */}
+          <div className="space-y-6 min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:sirinevlerfinalozelogretim@abdkurumlari.com" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
-                  <Mail className="w-4 h-4 text-[#E21F26] shrink-0" />
-                  sirinevlerfinalozelogretim@abdkurumlari.com
+                <a href={`mailto:${SITE.email}`} className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
+                  <Mail className="w-4 h-4 text-[#E21F26] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="break-all">{SITE.email}</span>
                 </a>
               </li>
               <li>
-                <a href="tel:+902125517273" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
-                  <Phone className="w-4 h-4 text-[#E21F26] shrink-0" />
-                  0 (212) 551 72 73
+                <a href={`tel:${SITE.phoneE164}`} className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                  <Phone className="w-4 h-4 text-[#E21F26] shrink-0" aria-hidden="true" />
+                  {SITE.phone}
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
-                <MapPin className="w-4 h-4 text-[#E21F26] shrink-0 mt-0.5" />
-                <span>{ft('address')}</span>
+              <li>
+                <a href={SITE.maps} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                  <MapPin className="w-4 h-4 text-[#E21F26] shrink-0 mt-0.5" aria-hidden="true" />
+                  <address className="not-italic">{SITE.address.full}</address>
+                </a>
               </li>
             </ul>
           </div>
@@ -205,8 +248,8 @@ export default function HoverFooter() {
 
         {/* Bottom bar */}
         <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            © {new Date().getFullYear()} Şirinevler Final Dershanesi. {ft('rights_suffix')}
+          <p className="text-xs text-center sm:text-left text-slate-500 dark:text-white/30">
+            © {new Date().getFullYear()} {SITE.legalName}. {ft('rights_suffix')}
           </p>
           <p className="text-xs text-slate-400 dark:text-white/20">
             {ft('tagline')}

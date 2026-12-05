@@ -52,6 +52,7 @@ export default function Navbar() {
     { name: t('services'), url: "/services", icon: ChevronDown, hasMegaMenu: true },
     { name: t('guidance'), url: "/rehberlik", icon: Users },
     { name: t('references'), url: "/references", icon: Award },
+    { name: t('blog'), url: "/blog", icon: FileText },
     { name: t('contact'), url: "/contact", icon: BookOpen },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t])
@@ -88,10 +89,12 @@ export default function Navbar() {
   useEffect(() => {
     if (isMobileOpen) {
       document.body.style.overflow = "hidden"
+      document.body.dataset.menuOpen = "true"
     } else {
       document.body.style.overflow = ""
+      delete document.body.dataset.menuOpen
     }
-    return () => { document.body.style.overflow = "" }
+    return () => { document.body.style.overflow = ""; delete document.body.dataset.menuOpen }
   }, [isMobileOpen])
 
   const activeTab = navItems.find((item) => {
@@ -103,23 +106,23 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 py-5 flex items-center justify-between pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full px-5 md:px-8 2xl:px-12 py-4 md:py-5 flex items-center justify-between gap-4 pointer-events-none">
       {/* Logo - Sol Taraf */}
-      <div className="pointer-events-auto w-[200px] md:w-[260px] flex items-center">
-        <Link href="/" className="flex items-center">
+      <div className="pointer-events-auto shrink-0 flex items-center">
+        <Link href="/" className="flex items-center" aria-label="Şirinevler Final Dershanesi — Ana Sayfa">
           <Image 
                       src="/logos/final%20logo%20png.png" 
             alt="Şirinevler Final Dershanesi" 
             width={240} 
             height={72} 
-            className="h-[64px] md:h-[80px] w-auto object-contain"
+            className="h-[56px] md:h-[72px] w-auto object-contain"
             priority
           />
         </Link>
       </div>
 
       {/* Nav Linkleri - Orta Kısım (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex flex-col items-center">
+      <nav aria-label="Ana menü" className="pointer-events-auto hidden xl:flex flex-col items-center relative">
         <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10  py-1 px-1 rounded-full shadow-lg relative max-w-fit">
           {navItems.map((item) => {
             const isActive = activeTab === item.name
@@ -134,7 +137,7 @@ export default function Navbar() {
                 <Link
                   href={item.url}
                   className={cn(
-                    "relative cursor-pointer text-sm font-semibold px-6 py-2 rounded-full transition-colors flex items-center gap-2",
+                    "relative cursor-pointer text-sm font-semibold px-4 2xl:px-6 py-2 rounded-full transition-colors flex items-center gap-2 whitespace-nowrap",
                     "text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white",
                     isActive && "text-black dark:text-white"
                   )}
@@ -181,7 +184,7 @@ export default function Navbar() {
               transition={{ duration: 0.18 }}
               onMouseEnter={() => openMenu(servicesLabel)}
               onMouseLeave={() => closeMenu()}
-              className="absolute top-full mt-3 w-[820px] p-6 bg-white dark:bg-gray-900 border border-black/10 dark:border-white/10 rounded-[32px] shadow-2xl z-50"
+              className="absolute top-full mt-3 w-[820px] max-w-[calc(100vw-2rem)] p-6 bg-white dark:bg-gray-900 border border-black/10 dark:border-white/10 rounded-[32px] shadow-2xl z-50"
             >
               <div className="grid grid-cols-2 gap-4">
                 {services.map((service) => (
@@ -203,18 +206,19 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </nav>
 
       {/* Sağ taraf - Analiz butonu (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex items-center justify-end w-[225px]">
+      <div className="pointer-events-auto hidden xl:flex items-center justify-end shrink-0">
         <AnalysisModal />
       </div>
 
       {/* Hamburger butonu (sadece mobil) */}
       <button
-        className="pointer-events-auto md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10  text-black dark:text-white"
+        className="pointer-events-auto xl:hidden flex items-center justify-center w-11 h-11 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10  text-black dark:text-white"
         onClick={() => setIsMobileOpen((v) => !v)}
-        aria-label="Menüyü aç/kapat"
+        aria-label={isMobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+        aria-expanded={isMobileOpen}
       >
         <AnimatePresence mode="wait" initial={false}>
           {isMobileOpen ? (
@@ -239,10 +243,10 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: "100%" }}
           transition={{ type: "spring", stiffness: 260, damping: 30 }}
-          className="fixed inset-0 z-40 flex flex-col bg-[#f4f4f8] dark:bg-[#0a0a0f]  md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-[#f4f4f8] dark:bg-[#0a0a0f] xl:hidden"
         >
           {/* Üst bar */}
-          <div className="flex items-center justify-between px-6 py-5 border-b border-black/10 dark:border-white/10">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-black/10 dark:border-white/10">
             <Link href="/" onClick={() => setIsMobileOpen(false)}>
               <Image
                 src="/logos/final%20logo%20png.png"
@@ -263,7 +267,7 @@ export default function Navbar() {
           </div>
 
           {/* Nav linkleri */}
-          <nav className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-2">
+          <nav aria-label="Mobil menü" className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-1">
             {navItems.map((item, i) => {
               const isActive = activeTab === item.name
               if (item.hasMegaMenu) {
@@ -272,7 +276,7 @@ export default function Navbar() {
                     <button
                       onClick={() => setMobileServicesOpen((v) => !v)}
                       className={cn(
-                        "w-full flex items-center justify-between px-4 py-4 rounded-2xl text-left text-base font-semibold transition-colors",
+                        "w-full flex items-center justify-between px-4 py-3 rounded-2xl text-left text-base font-semibold transition-colors",
                         isActive ? "bg-primary/10 text-black dark:text-white" : "text-black/60 hover:text-black hover:bg-black/5 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/5"
                       )}
                     >
@@ -315,7 +319,7 @@ export default function Navbar() {
                   href={item.url}
                   onClick={() => setIsMobileOpen(false)}
                   className={cn(
-                    "px-4 py-4 rounded-2xl text-base font-semibold transition-colors",
+                    "px-4 py-3 rounded-2xl text-base font-semibold transition-colors",
                     isActive ? "bg-primary/10 text-black dark:text-white" : "text-black/60 hover:text-black hover:bg-black/5 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/5"
                   )}
                 >
@@ -326,7 +330,7 @@ export default function Navbar() {
           </nav>
 
           {/* Alt bar - dil + analiz butonu */}
-          <div className="px-6 py-6 border-t border-black/10 dark:border-white/10 flex flex-col gap-4">
+          <div className="px-6 pt-6 border-t border-black/10 dark:border-white/10 flex flex-col gap-4" style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}>
             <div className="flex items-center gap-3">
               <ThemeToggle className="flex-shrink-0" />
               <span className="text-xs text-black/40 dark:text-white/40 select-none">Tema</span>

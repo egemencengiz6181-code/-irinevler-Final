@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -17,7 +17,7 @@ const fadeUp = {
 export default function HeroMain() {
   const t = useTranslations("HeroMain");
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-muted">
+    <section className="relative min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-background via-background to-muted pt-28 pb-24 md:pt-32">
       {/* Simple gradient background */}
       <div className="absolute inset-0 z-0 bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950" />
 
@@ -49,28 +49,16 @@ export default function HeroMain() {
 
       {/* ── CONTENT (z-10) ───────────────────────────────────── */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        {/* Eyebrow */}
-        <motion.div
-          custom={0}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E21F26]/30 bg-[#E21F26]/10  mb-8"
+        {/* Title (eyebrow H1'in parçası: anahtar kelime görünür biçimde başlıkta) */}
+        <h1
+          className="text-[2.75rem] sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.04] text-slate-900 dark:text-white mb-6 md:mb-8"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E21F26] animate-pulse" />
-          <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#E21F26]/80">
-            Şirinevler · Bahçelievler / İstanbul
+          <span className="mb-6 md:mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#E21F26]/30 bg-[#E21F26]/10 text-xs font-semibold tracking-[0.2em] uppercase leading-normal text-[#E21F26]/90">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E21F26] animate-pulse" aria-hidden="true" />
+            Şirinevler Final Dershanesi · YKS Kursu
           </span>
-        </motion.div>
-
-        {/* Title */}
-        <motion.h1
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.04] text-slate-900 dark:text-white mb-8"
-        >
+          <span className="sr-only"> — </span>
+          <br />
           {t("title_prefix")}{" "}
           <span
             style={{
@@ -86,7 +74,7 @@ export default function HeroMain() {
           </span>
           <br />
           {t("title_suffix")}
-        </motion.h1>
+        </h1>
 
         {/* Subtitle */}
         <motion.p
@@ -94,7 +82,7 @@ export default function HeroMain() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="text-lg md:text-xl text-slate-500 dark:text-white/40 font-light leading-relaxed max-w-2xl mx-auto mb-12"
+          className="text-base sm:text-lg md:text-xl text-slate-500 dark:text-white/50 font-light leading-relaxed max-w-2xl mx-auto mb-10 md:mb-12"
         >
           {t("subtitle")}
         </motion.p>
@@ -114,9 +102,16 @@ export default function HeroMain() {
             className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#E21F26] hover:bg-[#BE1821] text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 shadow-[0_0_32px_rgba(226,31,38,0.45)] hover:shadow-[0_0_48px_rgba(226,31,38,0.6)]"
             style={{ backgroundColor: '#E21F26' }}
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
             {t("cta")}
-            <ArrowRight className="w-4 h-4 -translate-x-1 group-hover:translate-x-0 transition-transform" />
+            <ArrowRight className="w-4 h-4 -translate-x-1 group-hover:translate-x-0 transition-transform" aria-hidden="true" />
+          </a>
+          <a
+            href="tel:+902125517273"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-black/15 dark:border-white/15 text-slate-900 dark:text-white font-semibold text-sm tracking-wide hover:border-[#E21F26]/60 transition-colors"
+          >
+            <Phone className="w-4 h-4 text-[#E21F26]" aria-hidden="true" />
+            0 (212) 551 72 73
           </a>
         </motion.div>
       </div>

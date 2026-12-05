@@ -1,7 +1,7 @@
 {
   "Index": {
-    "title": "Şirinevler Final Dershanesi | Bahçelievler İstanbul",
-    "description": "Şirinevler Final Dershanesi — Bahçelievler'de lise ve YKS hazırlık ders programları."
+    "title": "Şirinevler Dershane | YKS Kursu Bahçelievler – Şirinevler Final",
+    "description": "Şirinevler Final Özel Öğretim Kursu: Bahçelievler Şirinevler'de 9-12. sınıf ve mezun YKS (TYT-AYT) hazırlık, VIP program, özel ders, deneme kulübü. ☎ 0212 551 72 73"
   },
   "Hero": {
     "eyebrow": "Şirinevler · Bahçelievler / İstanbul",
@@ -19,8 +19,8 @@
     "cta": "Kayıt ve Bilgi Al"
   },
   "Services": {
-    "meta_title": "Programlarımız | Şirinevler Final Dershanesi",
-    "meta_description": "Lise öğrencilerine YKS'ye yönelik kapsamlı ve kişiselleştirilmiş ders programları.",
+    "meta_title": "YKS Kursu ve Dershane Programları | Şirinevler Final – Bahçelievler",
+    "meta_description": "Şirinevler'de 9, 10, 11, 12. sınıf, mezun, VIP, açık lise, özel ders ve deneme kulübü programları. Bahçelievler YKS dershanesi Şirinevler Final.",
     "title": "Programlarımız",
     "subtitle": "Her öğrencinin hedefine özel, uzmanlıkla hazırlanmış ders programları.",
     "cta": "Bilgi Al",
@@ -64,8 +64,8 @@
           "Bireysel rehberlik & takip",
           "Kamp programları"
         ],
-        "meta_title": "9. Sınıf Programı | Şirinevler Final Dershanesi",
-        "meta_description": "9. sınıf öğrencileri için haftalık 14 ders saati, Kunduz, Baykuş kütüphane ve rehberlik destekli kapsamlı program."
+        "meta_title": "9. Sınıf Dershane Programı Şirinevler | Final Dershanesi",
+        "meta_description": "Şirinevler'de 9. sınıf dershane programı: haftada 14 saat ders, birebir soru çözümü, Baykuş kütüphane ve rehberlik. Bahçelievler lise takviye kursu."
       },
       "10-sinif": {
         "title": "10. Sınıf",
@@ -94,8 +94,8 @@
           "Bireysel rehberlik & takip",
           "Kamp programları"
         ],
-        "meta_title": "10. Sınıf Programı | Şirinevler Final Dershanesi",
-        "meta_description": "10. sınıf öğrencileri için haftalık 14 ders saati, Kunduz, Baykuş kütüphane ve rehberlik destekli kapsamlı program."
+        "meta_title": "10. Sınıf Dershane Programı Şirinevler | Final Dershanesi",
+        "meta_description": "Bahçelievler Şirinevler'de 10. sınıf takviye ve YKS temel programı: haftalık 14 ders saati, Kunduz, Baykuş kütüphane ve bireysel rehberlik."
       },
       "11-sinif": {
         "title": "11. Sınıf",
@@ -127,8 +127,8 @@
           "Üniversite gezileri",
           "Kamp programları"
         ],
-        "meta_title": "11. Sınıf Programı | Şirinevler Final Dershanesi",
-        "meta_description": "11. sınıf öğrencileri için haftalık 16 ders saati, bireysel rehberlik ve YKS odaklı kapsamlı hazırlık programı."
+        "meta_title": "11. Sınıf YKS Hazırlık Şirinevler | Final Dershanesi",
+        "meta_description": "Şirinevler'de 11. sınıf YKS hazırlık programı: haftalık 16 ders saati, deneme sınavları, bireysel rehberlik. Bahçelievler YKS kursu."
       },
       "12-sinif": {
         "title": "12. Sınıf",
@@ -159,8 +159,8 @@
           "Üniversite gezileri",
           "Kamp programları"
         ],
-        "meta_title": "12. Sınıf Programı | Şirinevler Final Dershanesi",
-        "meta_description": "12. sınıf öğrencileri için haftalık 16 ders saati, haftada bir deneme sınavı ve bireysel rehberlik destekli YKS hazırlık programı."
+        "meta_title": "12. Sınıf YKS Kursu Şirinevler | TYT-AYT Hazırlık – Final",
+        "meta_description": "Şirinevler 12. sınıf YKS kursu: haftalık 16 ders saati, her hafta deneme sınavı, yapay zekâ destekli analiz ve rehberlik. Bahçelievler TYT-AYT hazırlık."
       },
       "mezun": {
         "title": "Mezun",
@@ -190,10 +190,9 @@
           "Veli takibi",
           "YKS odaklı kamplar"
         ],
-        "meta_title": "Mezun Programı | Şirinevler Final Dershanesi",
-        "meta_description": "Mezun öğrenciler için haftalık 20 ders saati, haftada bir deneme ve yapay zeka destekli YKS hazırlık programı."
+        "meta_title": "Mezun YKS Programı Şirinevler | Mezun Dershanesi – Final",
+        "meta_description": "Bahçelievler Şirinevler mezun dershanesi: haftalık 20 ders saati, haftalık deneme, yapay zekâ destekli soru bankası ve bireysel koçluk."
       },
-
       "deneme-kulubu": {
         "title": "Deneme Kulübü",
         "description": "Düzenli YKS deneme sınavları, net analizi ve akran öğrenmesi. Tüm sınıflara açık.",
@@ -218,8 +217,8 @@
           "Grup değerlendirme",
           "Gelişim takibi"
         ],
-        "meta_title": "Deneme Kulübü | Şirinevler Final Dershanesi",
-        "meta_description": "Haftalık YKS formatında denemeler, net analizi ve grup değerlendirme."
+        "meta_title": "YKS Deneme Kulübü Şirinevler | TYT-AYT Deneme – Final",
+        "meta_description": "Şirinevler'de haftalık YKS formatında TYT-AYT deneme sınavları, net analizi ve birebir değerlendirme. Bahçelievler deneme kulübü."
       },
       "rehberlik": {
         "title": "Rehberlik",
@@ -245,8 +244,8 @@
           "Veli raporu",
           "Motivasyon desteği"
         ],
-        "meta_title": "Rehberlik Programı | Şirinevler Final Dershanesi",
-        "meta_description": "Kariyer planlaması, sınav kaygısı yönetimi ve motivasyon için birebir rehberlik."
+        "meta_title": "YKS Rehberlik ve Koçluk Şirinevler | Final Dershanesi",
+        "meta_description": "Şirinevler Final Dershanesi rehberlik servisi: YKS tercih danışmanlığı, sınav kaygısı yönetimi, motivasyon ve birebir öğrenci koçluğu."
       },
       "12-sinif-vip": {
         "title": "12. Sınıf VIP",
@@ -274,8 +273,8 @@
           "Kunduz & Baykuş programı",
           "Yapay zeka destekli analiz"
         ],
-        "meta_title": "12. Sınıf VIP | Şirinevler Final Dershanesi",
-        "meta_description": "12. Sınıf VIP programı. Düşük sınıf mevcudu, haftada 16 saat ders, haftada 2 deneme ve 40 saat özel ders."
+        "meta_title": "12. Sınıf VIP YKS Programı Şirinevler | Final Dershanesi",
+        "meta_description": "Şirinevler 12. sınıf VIP: az kişilik sınıf, haftada 16 saat ders, haftada 2 deneme ve 40 saat özel ders. Bahçelievler VIP YKS kursu."
       },
       "mezun-vip": {
         "title": "Mezun VIP",
@@ -303,8 +302,8 @@
           "Yapay zeka analizli soru bankası",
           "Baykuş kütüphane (7 gün 09.00-19.00)"
         ],
-        "meta_title": "Mezun VIP | Şirinevler Final Dershanesi",
-        "meta_description": "Mezun VIP programı. 8-10 kişilik sınıf, haftada 20 saat ders, haftada 2 deneme ve 40 saat özel ders."
+        "meta_title": "Mezun VIP YKS Programı Şirinevler | Final Dershanesi",
+        "meta_description": "Mezun VIP programı: 8-10 kişilik sınıf, haftada 20 saat ders, haftada 2 deneme ve 40 saat özel ders. Şirinevler, Bahçelievler."
       },
       "acik-lise": {
         "title": "Açık Lise Dershanesi",
@@ -332,8 +331,8 @@
           "Birebir soru çözümü",
           "Rehberlik & takip"
         ],
-        "meta_title": "Açık Lise Dershanesi | Şirinevler Final Dershanesi",
-        "meta_description": "Açık lise öğrencileri için mezun grubu programı, 7 gün kütüphane imkânı ve tam gün eğitim ortamı."
+        "meta_title": "Açık Lise Dershanesi Şirinevler | YKS Hazırlık – Final",
+        "meta_description": "Açık lise öğrencilerine Şirinevler'de tam gün YKS hazırlık: mezun grubu programı, 7 gün kütüphane ve rehberlik. Bahçelievler açık lise kursu."
       },
       "ozel-ders": {
         "title": "Özel Ders",
@@ -360,20 +359,20 @@
           "Eksik konu analizi",
           "Sürekli takip"
         ],
-        "meta_title": "Özel Ders | Şirinevler Final Dershanesi",
-        "meta_description": "Birebir özel ders programı. Uzman eğitmenlerle kişiye özel hazırlanmış ders planı."
+        "meta_title": "Özel Ders Şirinevler | Birebir YKS ve Lise Dersleri – Final",
+        "meta_description": "Şirinevler ve Bahçelievler'de birebir özel ders: uzman öğretmenlerle kişiye özel YKS, TYT-AYT ve lise ders planı."
       }
     }
   },
   "References": {
-    "meta_title": "Başarılarımız | Şirinevler Final Dershanesi",
-    "meta_description": "YKS'de hedef üniversitelerine ulaşan öğrencilerimizin başarı hikayeleri.",
+    "meta_title": "YKS Başarılarımız | Şirinevler Final Dershanesi – Bahçelievler",
+    "meta_description": "Şirinevler Final Dershanesi öğrencilerinin YKS başarı hikâyeleri. Bahçelievler'den hedef üniversitelere uzanan yolculuklar.",
     "title": "Başarı Hikayeleri",
     "subtitle": "Öğrencilerimizin gerçek başarıları ilham veriyor."
   },
   "About": {
-    "meta_title": "Hakkımızda | Şirinevler Final Dershanesi",
-    "meta_description": "Köklü eğitim kurumu. Deneyimli öğretmenler, bireysel takip ve kanıtlanmış YKS başarısı.",
+    "meta_title": "Hakkımızda | Şirinevler Final Özel Öğretim Kursu – Bahçelievler",
+    "meta_description": "Şirinevler Final Özel Öğretim Kursu, ABD Eğitim Kurumları bünyesinde Bahçelievler Şirinevler'de YKS ve lise takviye eğitimi veren köklü bir dershanedir.",
     "title": "Hakkımızda",
     "hero_slogan": "Şirinevler'in köklü eğitim yuvası.",
     "subtitle": "Şirinevler'de YKS Eğitimi",
@@ -392,8 +391,8 @@
     }
   },
   "Contact": {
-    "meta_title": "İletişim | Şirinevler Final Dershanesi",
-    "meta_description": "Ücretsiz ön görüşme için bize ulaşın. 0 (212) 551 72 73 — sirinevlerfinalozelogretim@abdkurumlari.com",
+    "meta_title": "İletişim ve Ulaşım | Şirinevler Final Dershanesi – Bahçelievler",
+    "meta_description": "Şirinevler Final Dershanesi adres: Hürriyet Mah. Mahmutbey Cad. No:5 Şirinevler, Bahçelievler/İstanbul. ☎ 0212 551 72 73 — sirinevlerfinalozelogretim@abdegitimkurumlari.com",
     "title": "İletişim",
     "subtitle": "Sormak istedikleriniz için bize ulaşın. Hemen dönüş yapalım.",
     "form": {
@@ -409,7 +408,8 @@
       "message_placeholder": "Size nasıl yardımcı olabiliriz?",
       "sending": "Gönderiliyor...",
       "success_title": "Mesajınız iletildi!",
-      "success_text": "En kısa sürede sizinle iletişime geçeceğiz."
+      "success_text": "En kısa sürede sizinle iletişime geçeceğiz.",
+      "subject_placeholder": "Konu"
     },
     "info": {
       "address": "Adres",
@@ -460,48 +460,14 @@
     "pages": "Sayfalar",
     "brand_tagline": "Şirinevler'den Türkiye'nin en iyi üniversitelerine.",
     "rights_suffix": "Tüm hakları saklıdır.",
-    "tagline": "Bahçelievler, İstanbul · YKS Dershanesi",
-    "contact_info": "İletişim Bilgileri"
-  },
-  "Works": {
-    "section_label": "Başarı Hikayeleri",
-    "section_title": "Hedeflerine Ulaştırdık",
-    "section_title_1": "Hedeflerine",
-    "section_title_2": "Ulaştırdık",
-    "view_all": "Tümünü Gör",
-    "next_project": "Sonraki Vaka",
-    "services_label": "Program",
-    "back_home": "Ana Sayfa",
-    "challenge": "Hedef",
-    "approach": "Yaklaşım",
-    "result": "Sonuç",
-    "drag_hint": "Sürükle veya üzerine gel →",
-    "brands": {
-      "arni": {
-        "title": "ARNİ",
-        "description": "Sıfırdan eksiksiz kurumsal kimlik: logo, renk paleti, kartvizit, bina cephesi ve marka kitabı."
-      },
-      "deru": {
-        "title": "DERU",
-        "description": "Cesur tipografi ve özgün logo sistemiyle sektörde fark yaratan bir kurumsal kimlik tasarlandı."
-      },
-      "erts": {
-        "title": "ERTS",
-        "description": "Mimarlık sektöründe güvenilir ve prestijli bir kurumsal imaj inşa edildi."
-      },
-      "every": {
-        "title": "EVERY",
-        "description": "Esnek ve ölçeklenebilir marka sistemiyle tüm temas noktalarında tutarlı bir kimlik oluşturuldu."
-      },
-      "peralta": {
-        "title": "PERALTA",
-        "description": "Premium konumlama için minimal ama güçlü bir kurumsal kimlik ve sunum sistemi tasarlandı."
-      },
-      "tepsta": {
-        "title": "TEPSTA",
-        "description": "Dinamik ve genç kitleye hitap eden enerjik bir marka kimliği ve sosyal medya şablon sistemi."
-      }
-    }
+    "tagline": "Şirinevler, Bahçelievler / İstanbul · YKS Dershanesi",
+    "contact_info": "İletişim Bilgileri",
+    "legal": "Yasal",
+    "privacy": "Gizlilik Politikası",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "cookies": "Çerez Politikası",
+    "legal_name_label": "Ticari Unvan",
+    "parent_label": "bünyesindedir"
   },
   "Testimonials": {
     "title": "Öğrenci & Veli Görüşleri",
@@ -567,7 +533,7 @@
     "field_email": "E-posta",
     "field_phone": "Telefon",
     "field_sector": "Sınıf / Seviye",
-    "field_sector_placeholder": "7. Sınıf, 8. Sınıf, 12. Sınıf...",
+    "field_sector_placeholder": "9. Sınıf, 12. Sınıf, Mezun...",
     "field_project_details": "Hedef & Beklentiler",
     "field_project_placeholder": "Hedef okulunuz, beklentileriniz...",
     "field_services": "İlgilendiğiniz Program",
@@ -612,7 +578,6 @@
     "empty_subtitle": "Yakında içerikler eklenecek.",
     "recent": "Son Yazılar",
     "categories": {
-      "yks": "YKS",
       "yks": "YKS",
       "tips": "Çalışma Tüyoları",
       "motivation": "Motivasyon"

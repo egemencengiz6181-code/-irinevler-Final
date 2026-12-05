@@ -4,6 +4,8 @@ import ServicesGrid from '@/components/sections/ServicesGrid';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { buildMetadata } from '@/lib/seo';
+import HomeSeo from '@/components/sections/HomeSeo';
 
 const TestimonialsSection = dynamic(() => import('@/components/sections/Testimonials'));
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'));
@@ -17,25 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
-  const origin = 'https://www.sirinevlerfinal.com';
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${origin}/${locale}`,
-      languages: { tr: `${origin}/tr`, en: `${origin}/en` },
-    },
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: `${origin}/${locale}`,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title: t('title'),
-      description: t('description'),
-    },
-  };
+  return buildMetadata({ title: t('title'), description: t('description'), path: `/${locale}` });
 }
 
 export default async function IndexPage({
@@ -54,7 +38,7 @@ export default async function IndexPage({
     <>
       <div className="relative z-10">
         <HeroMain />
-        <ServicesGrid />
+        <ServicesGrid locale={locale} />
 
         {/* Neden Biz */}
         <section className="py-32 relative overflow-hidden">
@@ -93,6 +77,7 @@ export default async function IndexPage({
         />
 
         <TestimonialsSection items={testimonialItems} title={testimonialsTitle} subtitle={testimonialsSubtitle} />
+        <HomeSeo locale={locale} />
         <LetsWorkSection />
       </div>
     </>

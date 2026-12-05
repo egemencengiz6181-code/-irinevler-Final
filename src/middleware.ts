@@ -1,20 +1,15 @@
-import { NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { locales, localePrefix } from "./config/locales";
 
-const intlMiddleware = createIntlMiddleware({
+export default createIntlMiddleware({
   defaultLocale: "tr",
   locales,
   localePrefix,
+  localeDetection: false,
 });
 
-export function middleware(request: NextRequest): NextResponse {
-  return intlMiddleware(request) as NextResponse;
-}
-
 export const config = {
-  matcher: [
-    "/",
-    "/(tr)/:path*",
-  ],
+  // Tüm sayfa isteklerini yakala (api, _next ve statik dosyalar hariç).
+  // Böylece /blog, /contact gibi öneksiz adresler /tr/... adresine yönlenir.
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };

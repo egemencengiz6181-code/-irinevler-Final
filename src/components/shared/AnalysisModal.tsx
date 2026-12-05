@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import KvkkConsent from "./KvkkConsent";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -72,8 +73,8 @@ function Field({ label, placeholder, value, onChange, type = "text" }: {
   onChange: (v: string) => void; type?: string;
 }) {
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E21F26]">{label}</label>
+    <label className="block space-y-1.5">
+      <span className="block text-xs font-semibold uppercase tracking-[0.15em] text-[#E21F26]">{label}</span>
       <input
         type={type}
         value={value}
@@ -81,7 +82,7 @@ function Field({ label, placeholder, value, onChange, type = "text" }: {
         placeholder={placeholder}
         className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E21F26]/40 focus:border-[#E21F26] rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all"
       />
-    </div>
+    </label>
   );
 }
 
@@ -90,8 +91,8 @@ function TextArea({ label, placeholder, value, onChange }: {
   label: string; placeholder: string; value: string; onChange: (v: string) => void;
 }) {
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E21F26]">{label}</label>
+    <label className="block space-y-1.5">
+      <span className="block text-xs font-semibold uppercase tracking-[0.15em] text-[#E21F26]">{label}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -99,7 +100,7 @@ function TextArea({ label, placeholder, value, onChange }: {
         rows={4}
         className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E21F26]/40 focus:border-[#E21F26] rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all resize-none"
       />
-    </div>
+    </label>
   );
 }
 
@@ -113,6 +114,8 @@ export default function AnalysisModal() {
   const [form, setForm] = useState<FormData>(INITIAL);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [kvkk, setKvkk] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   // Mobil sticky butonun tetikleyebilmesi için custom event dinle
   useEffect(() => {
@@ -145,23 +148,24 @@ export default function AnalysisModal() {
 
   const handleClose = () => {
     setOpen(false);
-    setTimeout(() => { setStep(0); setForm(INITIAL); setSuccess(false); }, 400);
+    setTimeout(() => { setStep(0); setForm(INITIAL); setSuccess(false); setKvkk(false); setError(null); }, 400);
   };
 
   const handleSubmit = async () => {
     setLoading(true);
     try {
+      setError(null);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "analysis", ...form }),
+        body: JSON.stringify({ type: "analysis", ...form, kvkk }),
       });
-      const data = await res.json();
-      console.log("[AnalysisModal] Response:", data);
+      if (!res.ok) throw new Error("send failed");
       setSuccess(true);
       setStep(totalSteps);
     } catch (e) {
       console.error(e);
+      setError("Talebiniz gönderilemedi. Lütfen tekrar deneyin veya bizi arayın: 0 (212) 551 72 73");
     } finally {
       setLoading(false);
     }
@@ -170,10 +174,11 @@ export default function AnalysisModal() {
   const canNext = (() => {
     if (step === 0) return form.path !== null;
     if (step === 1) {
-      if (form.path === "existing") return !!form.name && !!form.email;
-      return !!form.sector && !!form.name && !!form.email;
+      const contactOk = !!form.name.trim() && form.phone.replace(/\D/g, "").length >= 10;
+      if (form.path === "existing") return contactOk;
+      return !!form.sector.trim() && contactOk;
     }
-    if (step === 2) return !!form.request;
+    if (step === 2) return kvkk;
     return true;
   })();
 
@@ -198,17 +203,20 @@ export default function AnalysisModal() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.94, y: 20 }}
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="fixed inset-0 flex items-center justify-center z-[201] p-4"
+                  className="fixed inset-0 flex items-start sm:items-center justify-center z-[201] p-4 overflow-y-auto overscroll-contain"
                   onClick={handleClose}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={at('eyebrow')}
                 >
               <div
-                className="relative w-full max-w-lg bg-white dark:bg-[#0a0514] border border-[#E21F26]/20 rounded-3xl shadow-[0_0_80px_rgba(226,31,38,0.2)] overflow-hidden"
+                className="relative my-auto w-full max-w-lg bg-white dark:bg-[#0a0514] border border-[#E21F26]/20 rounded-3xl shadow-[0_0_80px_rgba(226,31,38,0.2)] overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Purple glow top */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-[#E21F26]/10  rounded-full pointer-events-none" />
 
-                <div className="relative p-8">
+                <div className="relative p-6 sm:p-8">
                   {/* Header */}
                   <div className="flex items-center justify-between mb-2">
                     <div>
@@ -221,7 +229,8 @@ export default function AnalysisModal() {
                     </div>
                     <button
                       onClick={handleClose}
-                      className="w-9 h-9 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all"
+                      aria-label="Kapat"
+                      className="shrink-0 w-9 h-9 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -264,16 +273,16 @@ export default function AnalysisModal() {
                     {step === 1 && form.path === "existing" && (
                       <motion.div key="step1a" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
                         <Field label={at('field_website')} placeholder={at('placeholder_website')} value={form.website} onChange={(v) => set("website", v)} />
-                        <Field label={at('field_name')} placeholder={at('placeholder_name')} value={form.name} onChange={(v) => set("name", v)} />
+                        <Field label={`${at('field_name')} *`} placeholder={at('placeholder_name')} value={form.name} onChange={(v) => set("name", v)} />
+                        <Field label={`${at('field_phone')} *`} placeholder={at('placeholder_phone')} value={form.phone} onChange={(v) => set("phone", v)} type="tel" />
                         <Field label={at('field_email')} placeholder={at('placeholder_email')} value={form.email} onChange={(v) => set("email", v)} type="email" />
-                        <Field label={at('field_phone')} placeholder={at('placeholder_phone')} value={form.phone} onChange={(v) => set("phone", v)} type="tel" />
                       </motion.div>
                     )}
 
                     {/* ── STEP 1: New brand ───────────────────────── */}
                     {step === 1 && form.path === "new" && (
                       <motion.div key="step1b" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-                        <Field label={at('field_sector')} placeholder={at('field_sector_placeholder')} value={form.sector} onChange={(v) => set("sector", v)} />
+                        <Field label={`${at('field_sector')} *`} placeholder={at('field_sector_placeholder')} value={form.sector} onChange={(v) => set("sector", v)} />
                         <TextArea label={at('field_project_details')} placeholder={at('field_project_placeholder')} value={form.projectDetail} onChange={(v) => set("projectDetail", v)} />
                         <div className="space-y-2">
                           <label className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E21F26]">{at('field_services')}</label>
@@ -281,6 +290,8 @@ export default function AnalysisModal() {
                             {serviceOptions.map((s) => (
                               <button
                                 key={s}
+                                type="button"
+                                aria-pressed={form.services.includes(s)}
                                 onClick={() => toggleService(s)}
                                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                                   form.services.includes(s)
@@ -295,9 +306,9 @@ export default function AnalysisModal() {
                         </div>
                         <div className="pt-2 border-t border-black/8 dark:border-white/8 space-y-4">
                           <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#E21F26]">{ft('contact_info')}</p>
-                          <Field label={at('field_name')} placeholder={at('placeholder_name')} value={form.name} onChange={(v) => set("name", v)} />
+                          <Field label={`${at('field_name')} *`} placeholder={at('placeholder_name')} value={form.name} onChange={(v) => set("name", v)} />
+                          <Field label={`${at('field_phone')} *`} placeholder={at('placeholder_phone')} value={form.phone} onChange={(v) => set("phone", v)} type="tel" />
                           <Field label={at('field_email')} placeholder={at('placeholder_email')} value={form.email} onChange={(v) => set("email", v)} type="email" />
-                          <Field label={at('field_phone')} placeholder={at('placeholder_phone')} value={form.phone} onChange={(v) => set("phone", v)} type="tel" />
                         </div>
                       </motion.div>
                     )}
@@ -309,7 +320,7 @@ export default function AnalysisModal() {
                           <p className="text-xs text-[#E21F26] font-semibold uppercase tracking-wider mb-2">{at('summary_label')}</p>
                           <p className="text-sm text-slate-500 dark:text-white/60">
                             {form.path === "existing"
-                              ? `${at('summary_existing')} · ${form.name} · ${form.email}`
+                              ? `${at('summary_existing')} · ${form.name} · ${form.phone}`
                               : `${at('summary_new')} · ${form.sector}${form.services.length ? ` · ${form.services.join(", ")}` : ""}`}
                           </p>
                         </div>
@@ -319,6 +330,8 @@ export default function AnalysisModal() {
                           value={form.request}
                           onChange={(v) => set("request", v)}
                         />
+                        <KvkkConsent checked={kvkk} onChange={setKvkk} />
+                        {error && <p role="alert" className="text-xs text-[#E21F26]">{error}</p>}
                       </motion.div>
                     )}
 

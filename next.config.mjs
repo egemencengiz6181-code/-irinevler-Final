@@ -25,6 +25,16 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/', destination: '/tr', permanent: true },
+      { source: '/tr/works', destination: '/tr/references', permanent: true },
+      { source: '/tr/works/:slug*', destination: '/tr/references', permanent: true },
+      { source: '/works/:slug*', destination: '/tr/references', permanent: true },
+      { source: '/tr/gizlilik', destination: '/tr/gizlilik-politikasi', permanent: true },
+      { source: '/tr/aydinlatma-metni', destination: '/tr/kvkk', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
