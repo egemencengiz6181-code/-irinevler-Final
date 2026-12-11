@@ -8,6 +8,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import KvkkConsent from '@/components/shared/KvkkConsent';
 import { SITE } from '@/config/site';
+import { newEventId, trackPixel } from '@/lib/meta-client';
 
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
@@ -31,12 +32,14 @@ export default function ContactPage() {
     setLoading(true);
     setError(null);
     try {
+      const eventId = newEventId();
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', ...form, kvkk }),
+        body: JSON.stringify({ type: 'contact', ...form, kvkk, eventId }),
       });
       if (!res.ok) throw new Error('send failed');
+      trackPixel('Lead', eventId);
       setSent(true);
     } catch {
       setError(`Mesajınız gönderilemedi. Lütfen tekrar deneyin veya bizi arayın: ${SITE.phone}`);

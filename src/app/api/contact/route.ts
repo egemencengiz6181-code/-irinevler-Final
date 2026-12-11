@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { SITE } from '@/config/site';
+import { isValidEventId, sendMetaEvent } from '@/lib/meta-capi';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST ?? 'smtp.gmail.com',
@@ -114,6 +115,11 @@ export async function POST(req: NextRequest) {
       subject,
       html,
     });
+    // Yanıt gönderildikten sonra çalışır; formu yavaşlatmaz. İzin yoksa hiçbir şey göndermez.
+    const { eventId } = data;
+    if (isValidEventId(eventId)) {
+      after(() => sendMetaEvent(req, { name: 'Lead', id: eventId, email: data.email, phone: data.phone }));
+    }
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[Contact API] Error:', err);

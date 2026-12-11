@@ -3,6 +3,7 @@ import {getMessages, getTranslations} from 'next-intl/server';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import MobileStickyButton from '@/components/shared/MobileStickyButton';
+import CookieConsent from '@/components/shared/CookieConsent';
 import MetaPixel from '@/components/shared/MetaPixel';
 import Providers from './providers';
 import {locales} from '@/config/locales';
@@ -121,6 +122,7 @@ export default async function LocaleLayout({
             {/* Mobil sticky buton — her sayfada görünür, layout seviyesinde */}
             <MobileStickyButton />
         </Providers>
+        <CookieConsent />
         <MetaPixel />
       </body>
     </html>

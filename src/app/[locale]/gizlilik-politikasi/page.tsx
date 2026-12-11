@@ -7,7 +7,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildMetadata({
   title: 'Gizlilik Politikası | Şirinevler Final Özel Öğretim Kursu',
   description:
-    'Şirinevler Final Dershanesi (Şirinevler Final Özel Öğretim Kursu) web sitesi gizlilik politikası: toplanan bilgiler, kullanım amaçları, Google reklam ve analiz hizmetleri, haklarınız.',
+    'Şirinevler Final Dershanesi (Şirinevler Final Özel Öğretim Kursu) web sitesi gizlilik politikası: toplanan bilgiler, kullanım amaçları, Google ve Meta reklam ve analiz hizmetleri, haklarınız.',
   path: '/tr/gizlilik-politikasi',
 });
 
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
           ),
         },
         {
-          title: 'Google Reklamları ve Analiz Hizmetleri',
+          title: 'Google ve Meta Reklam / Analiz Hizmetleri',
           content: (
             <>
               <p>
@@ -75,6 +75,12 @@ export default function PrivacyPage() {
                   <a className={a} href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">tools.google.com/dlpage/gaoptout</a>
                 </li>
               </ul>
+              <p>
+                <strong>Meta (Facebook/Instagram):</strong> Reklam çerezlerini kabul etmeniz hâlinde Meta Pikseli ve
+                Dönüşümler API’si ile ziyaretler, form gönderimleri ve telefon/WhatsApp tıklamaları ölçülür; form
+                gönderdiğinizde telefon ve e-posta bilginiz hash’lenerek Meta ile paylaşılır. İzin vermezseniz bu
+                paylaşım yapılmaz.
+              </p>
               <p>
                 Reklam ve analiz çerezleri yalnızca ilgili mevzuatın öngördüğü şartlar çerçevesinde kullanılır. Ayrıntılar
                 için <Link className={a} href="/tr/cerez-politikasi">Çerez Politikamızı</Link> inceleyebilirsiniz.

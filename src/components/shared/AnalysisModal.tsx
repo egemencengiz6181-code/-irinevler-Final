@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import KvkkConsent from "./KvkkConsent";
+import { newEventId, trackPixel } from "@/lib/meta-client";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -155,12 +156,14 @@ export default function AnalysisModal() {
     setLoading(true);
     try {
       setError(null);
+      const eventId = newEventId();
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "analysis", ...form, kvkk }),
+        body: JSON.stringify({ type: "analysis", ...form, kvkk, eventId }),
       });
       if (!res.ok) throw new Error("send failed");
+      trackPixel("Lead", eventId);
       setSuccess(true);
       setStep(totalSteps);
     } catch (e) {

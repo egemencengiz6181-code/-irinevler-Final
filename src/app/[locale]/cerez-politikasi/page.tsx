@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LegalPage from '@/components/legal/LegalPage';
 import { SITE } from '@/config/site';
+import { CookiePreferencesButton } from '@/components/shared/CookieConsent';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
@@ -31,7 +32,7 @@ const cookieTypes = [
   },
   {
     name: 'Reklam / pazarlama çerezleri',
-    purpose: 'Google Ads dönüşüm ölçümü ve yeniden pazarlama ile reklamlarımızın etkinliğini ölçer, ilgi alanınıza uygun reklam gösterilmesini sağlar.',
+    purpose: 'Meta Pikseli (Facebook/Instagram) ve Google Ads ile dönüşüm ölçümü ve yeniden pazarlama yaparak reklamlarımızın etkinliğini ölçer, ilgi alanınıza uygun reklam gösterilmesini sağlar.',
     basis: 'Açık rıza',
   },
 ];
@@ -99,9 +100,33 @@ export default function CookiePolicyPage() {
           ),
         },
         {
+          title: 'Meta Pikseli ve Dönüşümler API’si',
+          content: (
+            <>
+              <p>
+                Reklam çerezlerini kabul ederseniz Meta Platforms şirketlerinin sunduğu Meta Pikseli ve Dönüşümler API’si
+                çalışır. Bu araçlar sayfa görüntülemelerini, başarılı form gönderimlerini ve telefon/WhatsApp bağlantısı
+                tıklamalarını ölçer. Bu kapsamda IP adresi, tarayıcı bilgisi, ziyaret edilen sayfa, <code>_fbp</code> ve{' '}
+                <code>_fbc</code> çerez değerleri ile form gönderdiğinizde telefon ve e-posta bilginizin geri
+                döndürülmesi amaçlanmayan özeti (SHA-256 hash) Meta’ya iletilir. Öğrenci ve veli adı, okul ve mesaj
+                içeriği sunucumuzdan Meta’ya gönderilmez.
+              </p>
+              <p>
+                İzin vermediğinizde bu araçlar yüklenmez ve Meta’ya veri gönderilmez. Tercihiniz{' '}
+                <code>marketing_consent</code> çerezinde 180 gün saklanır. Ayrıntılı bilgi:{' '}
+                <a className={a} href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">Meta Gizlilik Politikası</a>.
+              </p>
+            </>
+          ),
+        },
+        {
           title: 'Çerezleri Nasıl Yönetebilirsiniz?',
           content: (
             <>
+              <p>
+                Meta reklam çerezlerine ilişkin izninizi dilediğiniz zaman değiştirebilir veya geri alabilirsiniz:{' '}
+                <CookiePreferencesButton className={a} />
+              </p>
               <p>Çerezleri tarayıcınızın ayarlarından silebilir veya engelleyebilirsiniz:</p>
               <ul>
                 <li><a className={a} href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Google Chrome</a></li>

@@ -41,4 +41,4 @@ export const SITE = {
   ],
 } as const;
 
-export const LEGAL_LAST_UPDATED = '5 Aralık 2026';
+export const LEGAL_LAST_UPDATED = '11 Aralık 2026';

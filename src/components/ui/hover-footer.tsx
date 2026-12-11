@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Link } from "@/navigation";
 import { Mail, MapPin, Phone, Instagram, Building2 } from "lucide-react";
 import { SITE } from "@/config/site";
+import { CookiePreferencesButton } from "@/components/shared/CookieConsent";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 
@@ -198,6 +199,9 @@ export default function HoverFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <CookiePreferencesButton className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto" />
+              </li>
             </ul>
             <div className="text-xs leading-relaxed text-slate-500 dark:text-white/35 space-y-1">
               <p>

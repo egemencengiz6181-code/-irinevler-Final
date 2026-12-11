@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import KvkkConsent from '@/components/shared/KvkkConsent';
 import { SITE } from '@/config/site';
+import { newEventId, trackPixel } from '@/lib/meta-client';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -56,6 +57,7 @@ export default function FormPage() {
 
     setError(null);
     try {
+      const eventId = newEventId();
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -71,10 +73,12 @@ export default function FormPage() {
           program: formData.program,
           message: formData.note,
           kvkk,
+          eventId,
         }),
       });
 
       if (!res.ok) throw new Error('Failed');
+      trackPixel('Lead', eventId);
       setSuccess(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {

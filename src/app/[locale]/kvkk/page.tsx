@@ -87,6 +87,7 @@ export default function KvkkPage() {
                 <li>Millî Eğitim Bakanlığı ve bağlı birimleri ile kanunen yetkili diğer kamu kurum ve kuruluşlarına,</li>
                 <li>Kurumumuzun bağlı bulunduğu {SITE.parentOrganization.name} yönetimine (idari ve operasyonel süreçlerle sınırlı olarak),</li>
                 <li>Web sitesi barındırma, e-posta, bulut depolama, muhasebe ve yazılım hizmeti aldığımız tedarikçilere,</li>
+                <li>Reklam çerezlerine açık rıza vermeniz hâlinde, reklam ölçümü ve hedefleme amacıyla Meta Platforms şirketlerine (hash’lenmiş telefon ve e-posta, IP adresi, tarayıcı ve çerez bilgileri),</li>
                 <li>Hukuki uyuşmazlıklarda avukat, mali müşavir ve denetçilere</li>
               </ul>
               <p>

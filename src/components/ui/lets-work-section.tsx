@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import KvkkConsent from '@/components/shared/KvkkConsent';
 import { SITE } from '@/config/site';
+import { newEventId, trackPixel } from '@/lib/meta-client';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -26,12 +27,14 @@ export default function LetsWorkSection() {
     setLoading(true);
     setError(null);
     try {
+      const eventId = newEventId();
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'contact', ...form, kvkk }),
+        body: JSON.stringify({ type: 'contact', ...form, kvkk, eventId }),
       });
       if (!res.ok) throw new Error('send failed');
+      trackPixel('Lead', eventId);
       setSent(true);
     } catch (err) {
       console.error(err);
