@@ -100,6 +100,17 @@ export default function CookiePolicyPage() {
           ),
         },
         {
+          title: 'Google Etiket Yöneticisi',
+          content: (
+            <p>
+              Google Etiket Yöneticisi, ölçüm etiketlerini yönetmek için her sayfada yüklenir ve çerez tercihiniz kendisine
+              iletilir. Başarılı form gönderimleri, kişisel bilgi içermeyen bir olay olarak kaydedilir. Yalnızca reklam
+              çerezlerini kabul ettiyseniz bu olaya telefon ve e-posta bilginizin SHA-256 özeti de eklenir ve reklam ölçümü
+              amacıyla Google, Meta ve TikTok ile paylaşılabilir.
+            </p>
+          ),
+        },
+        {
           title: 'Meta Pikseli ve Dönüşümler API’si',
           content: (
             <>
@@ -124,7 +135,7 @@ export default function CookiePolicyPage() {
           content: (
             <>
               <p>
-                Meta reklam çerezlerine ilişkin izninizi dilediğiniz zaman değiştirebilir veya geri alabilirsiniz:{' '}
+                Reklam ve analitik çerezlerine ilişkin izninizi dilediğiniz zaman değiştirebilir veya geri alabilirsiniz:{' '}
                 <CookiePreferencesButton className={a} />
               </p>
               <p>Çerezleri tarayıcınızın ayarlarından silebilir veya engelleyebilirsiniz:</p>

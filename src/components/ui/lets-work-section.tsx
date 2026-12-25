@@ -8,6 +8,7 @@ import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'l
 import KvkkConsent from '@/components/shared/KvkkConsent';
 import { SITE } from '@/config/site';
 import { newEventId, trackPixel } from '@/lib/meta-client';
+import { pushLead } from '@/lib/gtm';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -35,6 +36,7 @@ export default function LetsWorkSection() {
       });
       if (!res.ok) throw new Error('send failed');
       trackPixel('Lead', eventId);
+      await pushLead({ phone: form.phone, email: form.email });
       setSent(true);
     } catch (err) {
       console.error(err);

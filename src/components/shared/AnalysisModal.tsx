@@ -8,6 +8,7 @@ import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loa
 import { GradientButton } from "@/components/ui/gradient-button";
 import KvkkConsent from "./KvkkConsent";
 import { newEventId, trackPixel } from "@/lib/meta-client";
+import { pushLead } from "@/lib/gtm";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -164,6 +165,7 @@ export default function AnalysisModal() {
       });
       if (!res.ok) throw new Error("send failed");
       trackPixel("Lead", eventId);
+      await pushLead({ phone: form.phone, email: form.email });
       setSuccess(true);
       setStep(totalSteps);
     } catch (e) {

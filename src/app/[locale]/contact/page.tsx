@@ -9,6 +9,7 @@ import dynamic from 'next/dynamic';
 import KvkkConsent from '@/components/shared/KvkkConsent';
 import { SITE } from '@/config/site';
 import { newEventId, trackPixel } from '@/lib/meta-client';
+import { pushLead } from '@/lib/gtm';
 
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
@@ -40,6 +41,7 @@ export default function ContactPage() {
       });
       if (!res.ok) throw new Error('send failed');
       trackPixel('Lead', eventId);
+      await pushLead({ phone: form.phone, email: form.email });
       setSent(true);
     } catch {
       setError(`Mesajınız gönderilemedi. Lütfen tekrar deneyin veya bizi arayın: ${SITE.phone}`);

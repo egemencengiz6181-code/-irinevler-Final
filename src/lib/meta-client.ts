@@ -5,6 +5,8 @@ export type Consent = 'granted' | 'denied';
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -31,6 +33,12 @@ export function setConsent(value: Consent) {
   } else {
     window.fbq?.('consent', 'grant');
   }
+  window.gtag?.('consent', 'update', {
+    ad_storage: value,
+    ad_user_data: value,
+    ad_personalization: value,
+    analytics_storage: value,
+  });
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
 

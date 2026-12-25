@@ -6,6 +6,7 @@ import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import KvkkConsent from '@/components/shared/KvkkConsent';
 import { SITE } from '@/config/site';
 import { newEventId, trackPixel } from '@/lib/meta-client';
+import { pushLead } from '@/lib/gtm';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -79,6 +80,7 @@ export default function FormPage() {
 
       if (!res.ok) throw new Error('Failed');
       trackPixel('Lead', eventId);
+      await pushLead({ phone: formData.phone, email: formData.email });
       setSuccess(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {

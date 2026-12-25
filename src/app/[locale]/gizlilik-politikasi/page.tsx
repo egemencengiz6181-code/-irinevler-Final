@@ -82,6 +82,11 @@ export default function PrivacyPage() {
                 paylaşım yapılmaz.
               </p>
               <p>
+                <strong>Google Etiket Yöneticisi:</strong> Ölçüm etiketlerini yönetmek için her sayfada yüklenir. Reklam
+                çerezlerini kabul etmeniz hâlinde, form gönderdiğinizde telefon ve e-posta bilginizin hash’lenmiş özeti
+                reklam ölçümü amacıyla Google, Meta ve TikTok ile paylaşılabilir. İzin vermezseniz bu özetler oluşturulmaz.
+              </p>
+              <p>
                 Reklam ve analiz çerezleri yalnızca ilgili mevzuatın öngördüğü şartlar çerçevesinde kullanılır. Ayrıntılar
                 için <Link className={a} href="/tr/cerez-politikasi">Çerez Politikamızı</Link> inceleyebilirsiniz.
               </p>

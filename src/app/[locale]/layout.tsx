@@ -10,6 +10,7 @@ import {locales} from '@/config/locales';
 import { Inter } from 'next/font/google';
 import '../globals.css';
 import { SITE } from '@/config/site';
+import { GTM_SNIPPET } from '@/config/gtm';
 import { buildMetadata } from '@/lib/seo';
 
 const inter = Inter({
@@ -107,6 +108,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
+        <script id="gtm" dangerouslySetInnerHTML={{ __html: GTM_SNIPPET }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
